@@ -50,25 +50,33 @@
 
 ```
 工业视觉类/
-├── config.py                 # 集中配置（路径、超参数、类别）
-├── dataset.py                # MVTec AD 数据集加载 + 数据增强
-├── moco_v3.py                # MoCo v3 模型定义
-├── simclr.py                 # SimCLR 模型定义
-├── train_moco.py             # MoCo v3 训练脚本
-├── train_simclr.py           # SimCLR 训练脚本
+├── config.py                  # 集中配置（路径、超参数、类别）
+├── dataset.py                 # MVTec AD 数据集加载 + 数据增强
+├── moco_v3.py                 # MoCo v3 模型（动量对比学习）
+├── simclr.py                  # SimCLR 模型（纯对比学习）
+├── train_moco.py              # MoCo v3 训练脚本
+├── train_simclr.py            # SimCLR 训练脚本
 ├── supervised_baseline.py     # 有监督 Baseline（ResNet-50）
-├── knn_detector.py           # KNN 异常检测器 + 多尺度热力图生成
-├── evaluate.py               # 评估模块（AUC / AP / F1）
-├── visualize.py              # 可视化（t-SNE / 热力图 / AUC 对比图）
-├── run_heatmaps.py           # 批量生成异常热力图
-├── update_all.py             # 全流程：评估 + 对比表 + 对比图
-├── utils.py                  # 工具函数（随机种子、中文路径读取）
+├── knn_detector.py            # KNN 异常检测器 + 多尺度热力图生成
+├── evaluate.py                # 评估模块（AUC / AP / F1）
+├── visualize.py               # 可视化（t-SNE / 热力图 / AUC 对比图）
+├── run_heatmaps.py            # 批量生成异常热力图
+├── update_all.py              # 全流程：评估 + 对比表 + 对比图
+├── build_ei_paper.py          # 论文图表生成脚本
+├── utils.py                   # 工具函数（随机种子、中文路径读取）
 ├── output/
-│   ├── checkpoints/          # 模型权重（不上传 GitHub）
-│   ├── features/             # 提取的特征向量 (.npy)
-│   ├── figures/              # 可视化结果 (t-SNE / 热力图 / AUC 图)
-│   └── results/              # 评估结果 (CSV 对比表)
-└── 文档/                     # 课程论文、技术报告、图表等
+│   ├── checkpoints/           # 模型权重（不上传 GitHub）
+│   ├── features/              # 提取的特征向量 (.npy)
+│   ├── figures/               # t-SNE / 热力图 / AUC 柱状图
+│   └── results/               # CSV 对比表
+├── 实验设计表.png
+├── 算法选择表.png
+├── 模型结构图.png
+├── 数据流图（终）.png
+├── 工业视觉异常检测EI范式课程论文.docx
+├── 技术方案报告.docx
+├── MVTec_AD_数据集分析报告.docx
+└── README.md
 ```
 
 ## 🚀 快速开始
@@ -153,7 +161,6 @@ python run_heatmaps.py
 
 ## 📝 相关文档
 
-- [期末作业：工业视觉异常检测系统开发](./期末作业：工业视觉异常检测系统开发.docx)
 - [工业视觉异常检测 EI 范式课程论文](./工业视觉异常检测EI范式课程论文.docx)
 - [技术方案报告](./技术方案报告.docx)
 - [MVTec AD 数据集分析报告](./MVTec_AD_数据集分析报告.docx)
